@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { Hero } from './Hero';
 import { MarqueeRibbon } from './MarqueeRibbon';
@@ -33,9 +34,13 @@ export const GrandDesignView: React.FC<GrandDesignViewProps> = ({
       <MarqueeRibbon />
 
       {/* Chapter (01) — ABOUT HIMAKA & PHILOSOPHY OF ARTHA NAVYA */}
-      <section
+      <motion.section
         id="chapter-philosophy"
         aria-labelledby="heading-chapter-01"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.08 }}
+        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
         className="border-b border-[#CCA562]/15 py-16 sm:py-24"
       >
         <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
@@ -129,7 +134,7 @@ export const GrandDesignView: React.FC<GrandDesignViewProps> = ({
                   src="./assets/aistudio/LOGO_66fbee31.png"
                   alt="Emblem Kabinet Artha Navya"
                   referrerPolicy="no-referrer"
-                  className="relative z-10 h-36 w-36 object-contain drop-shadow-[0_12px_28px_rgba(204,165,98,0.28)] sm:h-44 sm:w-44"
+                  className="relative z-10 mx-auto block h-36 w-36 object-contain drop-shadow-[0_12px_28px_rgba(204,165,98,0.28)] sm:h-44 sm:w-44"
                 />
                 <p className="mt-6 font-mono text-[10px] tracking-[0.22em] text-[#CCA562] uppercase">
                   EMBLEM KABINET ARTHA NAVYA
@@ -173,12 +178,16 @@ export const GrandDesignView: React.FC<GrandDesignViewProps> = ({
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Chapter (02) — VISION & MISSION (VISI & MISI) */}
-      <section
+      <motion.section
         id="chapter-vision"
         aria-labelledby="heading-chapter-02"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.08 }}
+        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
         className="border-b border-[#CCA562]/15 bg-[#09365D]/14 py-16 sm:py-24"
       >
         <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
@@ -247,12 +256,16 @@ export const GrandDesignView: React.FC<GrandDesignViewProps> = ({
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Chapter (03) — THREE LEAPS OF INNOVATION & FLAGSHIP PROGRAMS */}
-      <section
+      <motion.section
         id="chapter-leaps"
         aria-labelledby="heading-chapter-03"
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.08 }}
+        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
         className="border-b border-[#CCA562]/15 py-16 sm:py-24"
       >
         <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
@@ -389,7 +402,7 @@ export const GrandDesignView: React.FC<GrandDesignViewProps> = ({
             </button>
           </div>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 };
