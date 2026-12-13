@@ -82,7 +82,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-label="ARTHA NAVYA — Overview Grand Design"
           >
             <img
-              src="/assets/aistudio/himaka_no_bg_8292aaaf.png"
+              src="./assets/aistudio/himaka_no_bg_8292aaaf.png"
               alt="HIMAKA IT-PLN Emblem"
               referrerPolicy="no-referrer"
               className="h-6 w-auto object-contain drop-shadow-[0_0_10px_rgba(204,165,98,0.22)] sm:h-8"
