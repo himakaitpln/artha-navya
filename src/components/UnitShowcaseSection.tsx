@@ -54,9 +54,13 @@ export const UnitShowcaseSection: React.FC<UnitShowcaseSectionProps> = ({
   const normalizedFilter = filterQuery.trim().toLowerCase();
 
   return (
-    <section
+    <motion.section
       id={sectionId}
       aria-labelledby={headingId}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       className="border-b border-[#CCA562]/15 py-10 sm:py-16"
     >
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
@@ -218,33 +222,44 @@ export const UnitShowcaseSection: React.FC<UnitShowcaseSectionProps> = ({
                       className="overflow-hidden"
                     >
                       <div className="border-t border-[#CCA562]/12 pt-5 pb-6">
-                        {/* Official Deskripsi & Program Kerja */}
-                        <div className="mb-6 grid grid-cols-1 gap-5 border-b border-[#CCA562]/14 pb-5 lg:grid-cols-12">
-                          <div className="lg:col-span-7">
+                        {/* Official Deskripsi (& Program Kerja exclusively for Departments) */}
+                        {unit.programKerja && unit.programKerja.length > 0 ? (
+                          <div className="mb-6 grid grid-cols-1 gap-5 border-b border-[#CCA562]/14 pb-5 lg:grid-cols-12">
+                            <div className="lg:col-span-7">
+                              <p className="font-mono text-[10px] tracking-[0.2em] text-[#CCA562] uppercase">
+                                Deskripsi Departemen
+                              </p>
+                              <p className="mt-1.5 text-xs leading-relaxed text-[#F8F9FA]/85 sm:text-sm">
+                                {unit.description}
+                              </p>
+                            </div>
+                            <div className="lg:col-span-5">
+                              <p className="font-mono text-[10px] tracking-[0.2em] text-[#CCA562] uppercase">
+                                Program Kerja Unggulan
+                              </p>
+                              <ul className="mt-1.5 space-y-1 text-xs text-[#94A3B8]">
+                                {unit.programKerja.map((proker) => (
+                                  <li
+                                    key={proker}
+                                    className="flex items-baseline gap-2"
+                                  >
+                                    <span className="text-[#CCA562]">·</span>
+                                    <span>{proker}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="mb-6 border-b border-[#CCA562]/14 pb-5">
                             <p className="font-mono text-[10px] tracking-[0.2em] text-[#CCA562] uppercase">
-                              Deskripsi {unit.section === 'departments' ? 'Departemen' : 'Biro'}
+                              Deskripsi Biro
                             </p>
-                            <p className="mt-1.5 text-xs leading-relaxed text-[#F8F9FA]/85 sm:text-sm">
+                            <p className="mt-1.5 max-w-3xl text-xs leading-relaxed text-[#F8F9FA]/85 sm:text-sm">
                               {unit.description}
                             </p>
                           </div>
-                          <div className="lg:col-span-5">
-                            <p className="font-mono text-[10px] tracking-[0.2em] text-[#CCA562] uppercase">
-                              Program Kerja Unggulan
-                            </p>
-                            <ul className="mt-1.5 space-y-1 text-xs text-[#94A3B8]">
-                              {unit.programKerja.map((proker) => (
-                                <li
-                                  key={proker}
-                                  className="flex items-baseline gap-2"
-                                >
-                                  <span className="text-[#CCA562]">·</span>
-                                  <span>{proker}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        </div>
+                        )}
 
                         {/* Leadership Row */}
                         {showHead && (
@@ -316,6 +331,6 @@ export const UnitShowcaseSection: React.FC<UnitShowcaseSectionProps> = ({
           })}
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 };
