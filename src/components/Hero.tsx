@@ -388,7 +388,7 @@ export const Hero: React.FC<HeroProps> = ({
                           className="absolute h-24 w-24 rotate-45 border border-[#CFA349]/25 sm:h-28 sm:w-28"
                         />
                         <img
-                          src="/assets/aistudio/LOGO_66fbee31.png"
+                          src="./assets/aistudio/LOGO_66fbee31.png"
                           alt="Kabinet Artha Navya Gold Emblem"
                           referrerPolicy="no-referrer"
                           className="relative z-10 h-24 w-24 object-contain drop-shadow-[0_6px_18px_rgba(207,163,73,0.35)] sm:h-28 sm:w-28"
