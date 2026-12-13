@@ -47,13 +47,13 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="lg:col-span-5">
             <div className="flex items-center gap-4">
               <img
-                src="/assets/aistudio/himaka_no_bg_8292aaaf.png"
+                src="./assets/aistudio/himaka_no_bg_8292aaaf.png"
                 alt="HIMAKA IT-PLN Emblem"
                 referrerPolicy="no-referrer"
                 className="h-10 w-auto object-contain drop-shadow-[0_0_12px_rgba(204,165,98,0.22)] sm:h-11"
               />
               <img
-                src="/assets/aistudio/LOGO_66fbee31.png"
+                src="./assets/aistudio/LOGO_66fbee31.png"
                 alt="Kabinet Artha Navya Gold Emblem"
                 referrerPolicy="no-referrer"
                 className="h-12 w-12 object-contain"
