@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowDown } from 'lucide-react';
 import { SocialLinks } from './SocialLinks';
@@ -47,12 +47,12 @@ const DECK_CARDS: DeckCard[] = [
     hoverRotate: -20,
     hoverX: -190,
     hoverY: 22,
-    mobileRotate: -10,
-    mobileX: -102,
-    mobileY: 16,
-    mobileHoverRotate: -12,
-    mobileHoverX: -112,
-    mobileHoverY: 12,
+    mobileRotate: -11,
+    mobileX: -116,
+    mobileY: 18,
+    mobileHoverRotate: -13,
+    mobileHoverX: -132,
+    mobileHoverY: 14,
     zIndex: 10,
   },
   {
@@ -69,10 +69,10 @@ const DECK_CARDS: DeckCard[] = [
     hoverX: -98,
     hoverY: 6,
     mobileRotate: -5,
-    mobileX: -52,
-    mobileY: 6,
-    mobileHoverRotate: -6,
-    mobileHoverX: -58,
+    mobileX: -58,
+    mobileY: 7,
+    mobileHoverRotate: -7,
+    mobileHoverX: -72,
     mobileHoverY: 4,
     zIndex: 20,
   },
@@ -112,10 +112,10 @@ const DECK_CARDS: DeckCard[] = [
     hoverX: 98,
     hoverY: 6,
     mobileRotate: 5,
-    mobileX: 52,
-    mobileY: 6,
-    mobileHoverRotate: 6,
-    mobileHoverX: 58,
+    mobileX: 58,
+    mobileY: 7,
+    mobileHoverRotate: 7,
+    mobileHoverX: 72,
     mobileHoverY: 4,
     zIndex: 20,
   },
@@ -132,12 +132,12 @@ const DECK_CARDS: DeckCard[] = [
     hoverRotate: 20,
     hoverX: 190,
     hoverY: 22,
-    mobileRotate: 10,
-    mobileX: 102,
-    mobileY: 16,
-    mobileHoverRotate: 12,
-    mobileHoverX: 112,
-    mobileHoverY: 12,
+    mobileRotate: 11,
+    mobileX: 116,
+    mobileY: 18,
+    mobileHoverRotate: 13,
+    mobileHoverX: 132,
+    mobileHoverY: 14,
     zIndex: 10,
   },
 ];
@@ -148,6 +148,8 @@ export const Hero: React.FC<HeroProps> = ({
   onOpenSearch,
 }) => {
   const [deckHovered, setDeckHovered] = useState(false);
+  const [activeMobileCardId, setActiveMobileCardId] = useState<string | null>(null);
+  const touchStartXRef = useRef<number | null>(null);
   const [isMobileViewport, setIsMobileViewport] = useState(() =>
     typeof window !== 'undefined'
       ? window.matchMedia('(max-width: 767px)').matches
@@ -156,11 +158,39 @@ export const Hero: React.FC<HeroProps> = ({
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 767px)');
-    const onChange = (e: MediaQueryListEvent) => setIsMobileViewport(e.matches);
+    const onChange = (e: MediaQueryListEvent) => {
+      setIsMobileViewport(e.matches);
+      if (!e.matches) setActiveMobileCardId(null);
+    };
     setIsMobileViewport(mq.matches);
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, []);
+
+  const isDeckFanned =
+    deckHovered || (isMobileViewport && activeMobileCardId !== null);
+
+  const handleDeckTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!isMobileViewport) return;
+    touchStartXRef.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleDeckTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!isMobileViewport || touchStartXRef.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartXRef.current;
+    const deltaX = endX - touchStartXRef.current;
+    touchStartXRef.current = null;
+
+    if (Math.abs(deltaX) < 36) return;
+
+    const currentIdx = DECK_CARDS.findIndex((c) => c.id === activeMobileCardId);
+    const baseIdx = currentIdx === -1 ? 2 : currentIdx;
+    const nextIdx =
+      deltaX < 0
+        ? Math.min(DECK_CARDS.length - 1, baseIdx + 1)
+        : Math.max(0, baseIdx - 1);
+    setActiveMobileCardId(DECK_CARDS[nextIdx].id);
+  };
 
   return (
     <section
@@ -308,32 +338,36 @@ export const Hero: React.FC<HeroProps> = ({
             <span>THE 56 LINEUP</span>
           </button>
 
-          {/* Interactive 5-Card Fanned Emblem Deck */}
+          {/* Interactive 5-Card Fanned Emblem Deck (Desktop Hover + Mobile Tap & Swipe) */}
           <div
             onMouseEnter={() => setDeckHovered(true)}
             onMouseLeave={() => setDeckHovered(false)}
-            className="relative mt-4 flex h-[232px] w-full max-w-[540px] items-center justify-center sm:mt-5 sm:h-[260px]"
+            onTouchStart={handleDeckTouchStart}
+            onTouchEnd={handleDeckTouchEnd}
+            className="relative mt-4 flex h-[238px] w-full max-w-[540px] touch-pan-y items-center justify-center sm:mt-5 sm:h-[260px]"
           >
             {DECK_CARDS.map((card) => {
+              const isMobileActive =
+                isMobileViewport && activeMobileCardId === card.id;
               const targetX = isMobileViewport
-                ? deckHovered
+                ? isDeckFanned
                   ? card.mobileHoverX
                   : card.mobileX
-                : deckHovered
+                : isDeckFanned
                   ? card.hoverX
                   : card.baseX;
               const targetY = isMobileViewport
-                ? deckHovered
+                ? isDeckFanned
                   ? card.mobileHoverY
                   : card.mobileY
-                : deckHovered
+                : isDeckFanned
                   ? card.hoverY
                   : card.baseY;
               const targetRotate = isMobileViewport
-                ? deckHovered
+                ? isDeckFanned
                   ? card.mobileHoverRotate
                   : card.mobileRotate
-                : deckHovered
+                : isDeckFanned
                   ? card.hoverRotate
                   : card.baseRotate;
 
@@ -342,63 +376,77 @@ export const Hero: React.FC<HeroProps> = ({
                   key={card.id}
                   type="button"
                   onClick={() => {
+                    if (isMobileViewport && activeMobileCardId !== card.id) {
+                      setActiveMobileCardId(card.id);
+                      return;
+                    }
                     if (card.action === 'search') {
+                      setActiveMobileCardId(null);
                       onOpenSearch();
                     } else if (card.sectionId) {
+                      setActiveMobileCardId(null);
                       onJumpToSection(card.sectionId);
                     }
                   }}
                   initial={false}
                   animate={{
                     x: targetX,
-                    y: targetY,
-                    rotate: targetRotate,
+                    y: isMobileActive ? targetY - 14 : targetY,
+                    rotate: isMobileActive ? targetRotate * 0.65 : targetRotate,
+                    scale: isMobileActive ? 1.05 : 1,
                   }}
                   whileHover={{
                     y: targetY - 14,
                     scale: 1.03,
                     zIndex: 40,
                   }}
+                  whileTap={{
+                    scale: 0.98,
+                  }}
                   transition={{
                     type: 'spring',
                     stiffness: 260,
                     damping: 22,
                   }}
-                  style={{ zIndex: card.zIndex }}
+                  style={{ zIndex: isMobileActive ? 45 : card.zIndex }}
                   aria-label={
                     card.isCenter
                       ? 'Kabinet Artha Navya Emblem — Open NIM Search'
                       : `Jump to (${card.code}) ${card.title}`
                   }
-                  className={`absolute flex cursor-pointer flex-col justify-between overflow-hidden rounded-xl border p-3 text-left shadow-[0_18px_42px_rgba(0,0,0,0.65)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CFA349] ${
+                  className={`absolute flex cursor-pointer flex-col items-stretch justify-between overflow-hidden rounded-xl border p-3 shadow-[0_18px_42px_rgba(0,0,0,0.65)] transition-all duration-500 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#CCA562] ${
                     card.isCenter
-                      ? 'h-[212px] w-44 border-[#CFA349] bg-gradient-to-b from-[#09365D] via-[#041022] to-[#041022] md:h-[228px] md:w-[174px] md:p-4'
-                      : 'h-[168px] w-[114px] border-[#CFA349]/55 bg-gradient-to-b from-[#09365D]/95 to-[#041022] hover:border-[#CFA349] md:h-[212px] md:w-[158px] md:p-4'
+                      ? 'h-[212px] w-44 border-[#CCA562] bg-gradient-to-b from-[#09365D] via-[#041022] to-[#041022] text-center md:h-[228px] md:w-[174px] md:p-4'
+                      : `h-[168px] w-[114px] bg-gradient-to-b from-[#09365D]/95 to-[#041022] text-left hover:border-[#CCA562] md:h-[212px] md:w-[158px] md:p-4 ${
+                          isMobileActive
+                            ? 'border-[#CCA562] shadow-[0_20px_44px_rgba(204,165,98,0.28)]'
+                            : 'border-[#CCA562]/55'
+                        }`
                   }`}
                 >
                   {card.isCenter ? (
                     <>
-                      <div className="flex items-center justify-between font-mono text-[9px] tracking-[0.18em] text-[#CFA349] uppercase">
+                      <div className="flex w-full items-center justify-between font-mono text-[9px] tracking-[0.18em] text-[#CCA562] uppercase">
                         <span>IT-PLN</span>
                         <span>26/27</span>
                       </div>
-                      <div className="relative my-auto flex items-center justify-center">
+                      <div className="relative mx-auto my-auto flex w-full flex-1 items-center justify-center p-2">
                         <div
                           aria-hidden="true"
-                          className="absolute h-24 w-24 rotate-45 border border-[#CFA349]/25 sm:h-28 sm:w-28"
+                          className="pointer-events-none absolute top-1/2 left-1/2 h-22 w-22 -translate-x-1/2 -translate-y-1/2 rotate-45 border border-[#CCA562]/25 sm:h-26 sm:w-26"
                         />
                         <img
                           src="./assets/aistudio/LOGO_66fbee31.png"
                           alt="Kabinet Artha Navya Gold Emblem"
                           referrerPolicy="no-referrer"
-                          className="relative z-10 h-24 w-24 object-contain drop-shadow-[0_6px_18px_rgba(207,163,73,0.35)] sm:h-28 sm:w-28"
+                          className="relative z-10 mx-auto block h-22 w-22 object-contain drop-shadow-[0_6px_18px_rgba(204,165,98,0.35)] sm:h-26 sm:w-26"
                         />
                       </div>
-                      <div className="border-t border-[#CFA349]/25 pt-2 text-center">
+                      <div className="w-full border-t border-[#CCA562]/25 pt-2 text-center">
                         <p className="font-display text-[10px] font-semibold tracking-[0.18em] text-[#F8F9FA] uppercase">
                           {card.title}
                         </p>
-                        <p className="mt-0.5 font-mono text-[9px] text-[#CFA349]">
+                        <p className="mt-0.5 font-mono text-[9px] text-[#CCA562]">
                           {card.count}
                         </p>
                       </div>
@@ -440,8 +488,8 @@ export const Hero: React.FC<HeroProps> = ({
                           {card.subtitle}
                         </p>
                       </div>
-                      <div className="border-t border-[#CFA349]/20 pt-2 font-mono text-[9px] tracking-wider text-[#CFA349] uppercase">
-                        {card.count}
+                      <div className="border-t border-[#CCA562]/20 pt-2 font-mono text-[9px] tracking-wider text-[#CCA562] uppercase">
+                        {isMobileActive ? 'TAP AGAIN →' : card.count}
                       </div>
                     </>
                   )}
@@ -449,6 +497,16 @@ export const Hero: React.FC<HeroProps> = ({
               );
             })}
           </div>
+
+          {isMobileViewport && activeMobileCardId && (
+            <button
+              type="button"
+              onClick={() => setActiveMobileCardId(null)}
+              className="mt-2 font-mono text-[9px] tracking-[0.2em] text-[#94A3B8] uppercase underline underline-offset-4"
+            >
+              Reset Deck
+            </button>
+          )}
         </div>
 
         {/* Asymmetric Bottom Hero Corners (Vertical Stack on Mobile, Corners on Desktop) */}
