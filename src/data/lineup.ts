@@ -40,7 +40,7 @@ export interface CabinetUnit {
   section: 'departments' | 'bureaus';
   focus: string;
   description: string;
-  programKerja: string[];
+  programKerja?: string[];
   head: Member;
   divisions: DivisionGroup[];
 }
@@ -661,11 +661,6 @@ export const BUREAU_UNITS: CabinetUnit[] = [
     focus: 'Visual Identity, Design & Documentation',
     description:
       'Studio kreatif resmi Kabinet Artha Navya yang menerjemahkan karakter modern, presisi, dan mewah ke dalam seluruh aset visual, publikasi digital, serta dokumentasi event.',
-    programKerja: [
-      'Artha Navya Visual Identity & Brand Book',
-      'Social Media Editorial & Creative Campaign',
-      'Cinematic Documentation & Annual Aftermovie',
-    ],
     head: {
       id: '202431034',
       index: 39,
@@ -755,11 +750,6 @@ export const BUREAU_UNITS: CabinetUnit[] = [
     focus: 'Inventory Stewardship & Logistical Control',
     description:
       'Biro pengelola tata kelola aset fisik, inventarisasi perlengkapan himpunan, serta kesiapan dukungan logistik operasional di setiap agenda kabinet.',
-    programKerja: [
-      'Digitalisasi Katalog & Audit Inventaris Aset',
-      'Standardisasi Sistem Peminjaman Perlengkapan',
-      'Logistical Support & Pengelolaan Kesekretariatan',
-    ],
     head: {
       id: '202431075',
       index: 44,
@@ -874,11 +864,6 @@ export const BUREAU_UNITS: CabinetUnit[] = [
     focus: 'Commercial Ventures & Brand Alliances',
     description:
       'Unit penggerak kemandirian finansial dan kemitraan merek yang menginisiasi lini merchandise resmi serta kolaborasi sponsorship bersama mitra industri.',
-    programKerja: [
-      'Official HIMAKA Merchandise & Apparel Drop',
-      'Strategic Tech Sponsorship & Brand Partnership',
-      'Creative Danus & Entrepreneurial Showcase',
-    ],
     head: {
       id: '202431074',
       index: 51,
