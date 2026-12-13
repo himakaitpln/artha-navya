@@ -126,7 +126,7 @@ export const GrandDesignView: React.FC<GrandDesignViewProps> = ({
                   className="pointer-events-none absolute h-44 w-44 rotate-45 border border-[#CCA562]/15"
                 />
                 <img
-                  src="/assets/aistudio/LOGO_66fbee31.png"
+                  src="./assets/aistudio/LOGO_66fbee31.png"
                   alt="Emblem Kabinet Artha Navya"
                   referrerPolicy="no-referrer"
                   className="relative z-10 h-36 w-36 object-contain drop-shadow-[0_12px_28px_rgba(204,165,98,0.28)] sm:h-44 sm:w-44"
