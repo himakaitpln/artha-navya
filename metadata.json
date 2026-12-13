@@ -1,0 +1,6 @@
+{
+  "name": "HIMAKA Kabinet Artha Navya 2026/2027",
+  "description": "Official editorial lineup reveal for HIMAKA Institut Teknologi PLN Kabinet Artha Navya 2026/2027 featuring all 56 members across Executive Board, Sekben, Departments, and Bureaus.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
